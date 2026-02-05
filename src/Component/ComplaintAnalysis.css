@@ -1,0 +1,71 @@
+.complaint-analysis {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 12px 0;
+}
+.analysis-left {
+  width: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.analysis-right {
+  flex: 1;
+}
+.analysis-right h4 {
+  margin: 0 0 6px 0;
+}
+.analysis-legend {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.analysis-legend li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.03);
+  border-radius: 8px;
+}
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+}
+.muted {
+  margin-left: 8px;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+/* Large variant */
+.analysis-large {
+  background: linear-gradient(180deg, #ffffff, #fbfdff);
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+.analysis-large .analysis-right h4 {
+  font-size: 1.1rem;
+}
+.analysis-large .analysis-legend li {
+  padding: 10px 12px;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 700px) {
+  .complaint-analysis {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .analysis-left {
+    width: 100%;
+  }
+}

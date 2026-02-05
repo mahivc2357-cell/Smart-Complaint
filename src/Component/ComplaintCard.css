@@ -1,0 +1,240 @@
+/* Base */
+.complaint-card {
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+  width: 100%;
+  margin: 0 0 18px 0;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial;
+  border-left: 6px solid rgba(14, 165, 233, 0.12);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+.complaint-card.modern:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.12);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.card-top .left {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.status-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(2, 6, 23, 0.06);
+  flex-shrink: 0;
+}
+.status-dot.resolved {
+  background: #10b981;
+}
+.status-dot.pending {
+  background: #f59e0b;
+}
+.status-dot.escalated {
+  background: #ef4444;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.meta-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 6px;
+}
+.case-id {
+  color: #475569;
+  font-weight: 600;
+}
+
+.badges {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.badge {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+.badge.resolved {
+  background: rgba(16, 185, 129, 0.12);
+  color: #065f46;
+}
+.badge.pending {
+  background: rgba(245, 158, 11, 0.12);
+  color: #92400e;
+}
+.badge.escalated {
+  background: rgba(239, 68, 68, 0.08);
+  color: #7f1d1d;
+}
+.badge.high {
+  background: rgba(239, 68, 68, 0.06);
+  color: #b91c1c;
+}
+.badge.medium {
+  background: rgba(245, 158, 11, 0.06);
+  color: #92400e;
+}
+.badge.low {
+  background: rgba(6, 182, 212, 0.06);
+  color: #065f46;
+}
+
+.right {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f0f9ff, #ffffff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: #0284c7;
+  font-size: 20px;
+  box-shadow: 0 8px 22px rgba(2, 6, 23, 0.04);
+}
+.thumb-count {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 11px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(2, 6, 23, 0.12);
+}
+
+.icon-btn {
+  background: transparent;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #0f172a;
+}
+.icon-btn:hover {
+  background: rgba(2, 6, 23, 0.04);
+}
+
+.description {
+  margin: 14px 0;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.info-grid.modern {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  font-size: 13px;
+  color: #475569;
+}
+.inline-icon {
+  vertical-align: -4px;
+  margin-right: 6px;
+  color: #6b7280;
+}
+
+.assignment {
+  margin: 12px 0;
+  font-size: 13px;
+  color: #475569;
+}
+
+.sla {
+  margin-top: 10px;
+}
+.sla-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.completed {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.completed.done {
+  background: linear-gradient(90deg, #10b981, #06b6d4);
+  color: #fff;
+}
+.completed:not(.done) {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.progress-bar {
+  height: 10px;
+  background: linear-gradient(90deg, #f1f5f9, #fff);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #06b6d4, #10b981);
+  width: 0%;
+  transition: width 800ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.card-footer.modern {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: #475569;
+  font-size: 13px;
+}
+.rating {
+  color: #f5b301;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .complaint-card {
+    padding: 14px;
+    max-width: 96%;
+  }
+  .thumb {
+    width: 48px;
+    height: 48px;
+  }
+}

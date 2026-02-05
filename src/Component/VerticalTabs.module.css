@@ -1,0 +1,56 @@
+/* Container holding the nav */
+.formcontainer {
+  background-color: rgb(255, 255, 255);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  width: 70%;
+  min-height: 500px;
+  border: #000;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+  margin: 50px 15%;
+  padding: 10px;
+}
+
+.navContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-evenly;
+  background-color: rgb(255, 255, 255);
+  width: 25%;
+  padding: 20px;
+  border-radius: 14px;
+}
+
+.tabcontainer {
+  width: 60%;
+  height: 100%;
+}
+
+.inputs {
+  margin: 10px 0px;
+}
+/* Individual tab button */
+.tabButton {
+  font-size: 18px; /* Bigger text */
+  padding: 14px 28px; /* Bigger tab size */
+  border-radius: 10px;
+  background-color: #2c2c2c;
+  color: #ffffff;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+/* Hover effect */
+.tabButton:hover {
+  background-color: #444;
+  color: #ffd700;
+}
+
+/* Active tab override */
+.tabButton:global(.active) {
+  background-color: #ffd700 !important;
+  color: #000 !important;
+  font-weight: 600;
+}

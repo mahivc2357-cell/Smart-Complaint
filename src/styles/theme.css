@@ -1,0 +1,185 @@
+/* Light / Dark theme variables and transitions */
+:root {
+  --bg: #f8fafc; /* gray-50 */
+  --surface: #ffffff;
+  --muted: #6b7280;
+  --text: #0f172a;
+  --accent: #06b6d4;
+  --success: #10b981;
+  --danger: #ef4444;
+  --card-shadow: rgba(15, 23, 42, 0.06);
+  --glass: rgba(255, 255, 255, 0.6);
+}
+
+.dark-theme {
+  --bg: #0b1220;
+  --surface: #071024;
+  --muted: #9aa4b2;
+  --text: #e6eef8;
+  --accent: #06b6d4;
+  --card-shadow: rgba(2, 6, 23, 0.6);
+}
+
+/* Global */
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition:
+    background-color 240ms ease,
+    color 240ms ease;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial;
+}
+
+/* Header */
+.app-header {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.8),
+    rgba(255, 255, 255, 0.6)
+  );
+  border-bottom: 1px solid rgba(15, 23, 42, 0.04);
+  padding: 12px 0;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(6px);
+  transition:
+    background 240ms ease,
+    box-shadow 240ms ease,
+    transform 240ms ease;
+}
+.app-header .container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+}
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+}
+.app-brand svg {
+  width: 40px;
+  height: 32px;
+}
+.app-nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.app-nav .nav-link {
+  color: var(--muted);
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition:
+    color 160ms ease,
+    background 160ms ease;
+}
+.app-nav .nav-link.active,
+.app-nav .nav-link:hover {
+  color: var(--text);
+  background: rgba(6, 182, 212, 0.06);
+}
+.app-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text);
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+.btn-ghost:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px var(--card-shadow);
+}
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent), #06b6d4);
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fadeUp 420ms ease both;
+}
+
+/* Entrances for reusable cards */
+.complaint-card,
+.statCard,
+.qa-card {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+.complaint-card,
+.statCard {
+  animation: fadeUp 420ms ease both;
+}
+
+/* subtle hover micro-animations */
+.qa-card:hover,
+.statCard:hover,
+.complaint-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px var(--card-shadow);
+}
+
+/* Make sure the theme toggle is visible */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid rgba(15, 23, 42, 0.04);
+  background: var(--surface);
+}
+.theme-icon {
+  font-size: 18px;
+}
+
+/* Responsive small tweaks */
+@media (max-width: 700px) {
+  .app-nav {
+    display: none;
+  }
+}

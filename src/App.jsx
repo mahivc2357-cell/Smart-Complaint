@@ -1,0 +1,54 @@
+// import React from "react";
+// import { Routes, Route } from "react-router-dom";
+// import VerticalTabs from "./Component/VerticalTabs";
+// import Header from "./Component/Header";
+// import MainContent from "./Component/MainContent";
+// import SignUp from "./Component/SignUp";
+// import Footerr from "./Component/Footerr";
+// import Features from "./Component/Features";
+
+// function App() {
+//   return (
+//     <div>
+
+//       <Header></Header>
+//       <MainContent></MainContent>
+//       <hr />
+//       <VerticalTabs></VerticalTabs>
+//       <hr />
+//       <SignUp></SignUp>
+//       <hr />
+//       <Features></Features>
+//       <hr />
+//       <Footerr></Footerr>
+//     </div>
+//   );
+// }
+
+// export default App;
+
+import { Routes, Route } from "react-router-dom";
+import Header from "./Header";
+import HomePage from "./pages/HomePage";
+import CitizenDashboard from "./pages/CitizenDashboard";
+import ReportIssue from "./pages/ReportIssue";
+import LiveMap from "./pages/LiveMap";
+import Support from "./pages/Support";
+import Footerr from "./Component/Footerr";
+function App() {
+  return (
+    <>
+      <Header></Header>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/CitizenDashboard" element={<CitizenDashboard />} />
+        <Route path="/report" element={<ReportIssue />} />
+        <Route path="/map" element={<LiveMap />} />
+        <Route path="/support" element={<Support />} />
+      </Routes>
+      <Footerr></Footerr>
+    </>
+  );
+}
+
+export default App;

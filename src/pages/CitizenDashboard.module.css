@@ -1,0 +1,102 @@
+.welcome {
+  width: 88%;
+  margin: 30px 6%;
+  display: flex;
+  justify-content: space-between;
+}
+.icon {
+  align-self: center;
+  justify-items: end;
+  width: 30px;
+  height: 30px;
+}
+.cardcontainer {
+  background-color: bisque;
+  padding: 30px;
+  width: 70%;
+  align-items: center;
+}
+.infocard {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+/* New Complaint stat card styles */
+.statCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfbfb 100%);
+  box-shadow: 0 6px 18px rgba(8, 15, 52, 0.06);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+  gap: 12px;
+}
+.statCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(8, 15, 52, 0.12);
+}
+.statLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.title {
+  font-size: 0.9rem;
+  color: #6b7280; /* gray-500 */
+  margin: 0;
+}
+.value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a; /* gray-900 */
+  margin: 0;
+}
+.trendWrap {
+  margin-top: 6px;
+}
+.trendUp,
+.trendDown {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  padding: 6px 8px;
+  border-radius: 999px;
+}
+.trendUp {
+  background: #ecfdf5; /* green-50 */
+  color: #065f46; /* green-800 */
+}
+.trendDown {
+  background: #ffebe6; /* red-ish */
+  color: #991b1b; /* red-800 */
+}
+.trendText {
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+.iconWrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(13, 27, 62, 0.05);
+}
+
+/* Backwards-compatible classes used by other components */
+.infocardcontent {
+  display: flex;
+  flex-direction: column;
+}
+.infocardicon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
