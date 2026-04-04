@@ -20,11 +20,11 @@ function Footerr() {
     <footer className="app-footer fade-up" aria-labelledby="footer-heading">
       <div className="footer-inner container">
         <div className="footer-brand">
-          <div className="brand-mark">US</div>
+          <div className="brand-mark">SC</div>
           <div>
-            <h4 id="footer-heading">UrbanSeva</h4>
+            <h4 id="footer-heading">SmartComplaint</h4>
             <p className="muted">
-              Civic issue reporting & public service dashboard
+              Smart civic issue reporting & management system for modern cities
             </p>
             <div className="socials">
               <a
@@ -78,13 +78,15 @@ function Footerr() {
           <ul>
             <li>
               <FiMail />{" "}
-              <a href="mailto:support@urbanseva.gov">support@urbanseva.gov</a>
+              <a href="mailto:support@smartcomplaint.gov">
+                support@smartcomplaint.gov
+              </a>
             </li>
             <li>
               <FiPhone /> <a href="tel:+911234567890">+91 12345 67890</a>
             </li>
             <li>
-              <FiMapPin /> City Municipal Office, Sector 1
+              <FiMapPin /> Smart City Municipal Office, Civic Center
             </li>
           </ul>
         </div>
@@ -129,26 +131,6 @@ function Footerr() {
               </a>
             </li>
           </ul>
-
-          <form
-            className="newsletter"
-            onSubmit={handleSubscribe}
-            aria-label="Subscribe to updates"
-          >
-            <label htmlFor="footer-email" className="sr-only">
-              Email
-            </label>
-            <input
-              id="footer-email"
-              type="email"
-              placeholder="Your email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-            <button className="btn-sub" type="submit">
-              {subscribed ? "Subscribed" : "Subscribe"}
-            </button>
-          </form>
         </div>
       </div>
 
@@ -158,7 +140,6 @@ function Footerr() {
             © {new Date().getFullYear()} UrbanSeva — Built for citizens
           </small>
         </div>
-        <div className="bottom-right muted">Made with ♥ by UrbanSeva team</div>
       </div>
     </footer>
   );

@@ -1,16 +1,15 @@
 import MainContent from "../Component/MainContent";
-import SignUp from "../Component/SignUp";
-import Footerr from "../Component/Footerr";
+import LogInTab from "../Component/LogInTab";
 import Features from "../Component/Features";
-import VerticalTabs from "../Component/VerticalTabs";
+
 function HomePage() {
   return (
     <div>
       <MainContent></MainContent>
       <hr />
-      <VerticalTabs></VerticalTabs>
-      <hr />
-      <SignUp></SignUp>
+      <div id="login-tab-section">
+        <LogInTab></LogInTab>
+      </div>
       <hr />
       <Features></Features>
     </div>
