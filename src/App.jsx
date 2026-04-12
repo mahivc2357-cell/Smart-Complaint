@@ -35,6 +35,7 @@ import ReportIssue from "./pages/ReportIssue";
 import LiveMap from "./pages/LiveMap";
 import Support from "./pages/Support";
 import SignUpTab from "./pages/SignUpTab";
+import LogInTab from "./Component/LogInTab";
 import Dashboard from "./Component/Dashboard";
 import AdminDashboard from "./Component/AdminDashboard";
 import AuthorityDashboard from "./Component/AuthorityDashboard";
@@ -52,6 +53,7 @@ function App() {
         <Route path="/map" element={<LiveMap />} />
         <Route path="/support" element={<Support />} />
         <Route path="/signup" element={<SignUpTab />} />
+        <Route path="/login" element={<LogInTab />} />
         <Route path="/dashboard" element={<Dashboard />} />
       </Routes>
       <Footerr></Footerr>

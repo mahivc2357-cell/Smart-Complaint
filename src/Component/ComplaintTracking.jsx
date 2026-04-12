@@ -1,122 +1,65 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
+import ComplaintCardContainer from "./ComplaintCardContainer";
 import "./ComplaintTracking.css";
 
-function ComplaintTracking() {
-  const complaints = [
-    {
-      id: "CT001",
-      title: "Pothole on Main Street",
-      category: "Road & Pavement",
-      status: "Pending",
-      submittedDate: "2024-02-10",
-      location: "Main Street, Area 5",
-    },
-    {
-      id: "CT002",
-      title: "Street Light Not Working",
-      category: "Street Lighting",
-      status: "In Progress",
-      submittedDate: "2024-02-08",
-      location: "Park Road, Area 3",
-    },
-    {
-      id: "CT003",
-      title: "Water Leakage from Pipe",
-      category: "Water Supply",
-      status: "Resolved",
-      submittedDate: "2024-02-05",
-      location: "Sector 7, Area 2",
-    },
-    {
-      id: "CT004",
-      title: "Garbage Not Collected",
-      category: "Sanitation",
-      status: "In Progress",
-      submittedDate: "2024-02-12",
-      location: "Residential Area, Block A",
-    },
-  ];
+const ComplaintTracking = () => {
+  const [complaints, setComplaints] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  const getStatusColor = (status) => {
-    switch (status) {
-      case "Pending":
-        return "badge-pending";
-      case "In Progress":
-        return "badge-in-progress";
-      case "Resolved":
-        return "badge-resolved";
-      default:
-        return "badge-warning";
-    }
-  };
+  useEffect(() => {
+    const fetchComplaints = async () => {
+      try {
+        const token = localStorage.getItem('token');
+        if (!token) {
+          setLoading(false);
+          return;
+        }
 
-  const getStatusIcon = (status) => {
-    switch (status) {
-      case "Pending":
-        return "⏳";
-      case "In Progress":
-        return "🔄";
-      case "Resolved":
-        return "✅";
-      default:
-        return "❓";
-    }
-  };
+        const res = await fetch('http://localhost:5000/api/complaints', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (res.ok) {
+          const data = await res.json();
+          setComplaints(data);
+        }
+      } catch (err) {
+        console.error("Error fetching complaints:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchComplaints();
+  }, []);
 
   return (
-    <section className="complaint-tracking-section">
-      <div className="tracking-container container">
-        <div className="tracking-header">
-          <h2>Track Your Complaints</h2>
-          <p>Monitor the status of your submitted civic complaints</p>
+    <section className="complaint-tracking">
+      <div className="tracking-header">
+        <h2 className="tracking-title">Track Civic Issues</h2>
+        <p className="tracking-subtitle">
+          Monitor the progress of reported problems in your community
+        </p>
+      </div>
+      <div className="tracking-content">
+        <div className="filter-controls">
+          <div className="search-box">
+            <span className="search-icon">🔍</span>
+            <input type="text" placeholder="Search by ID, Area, or Keyword" />
+          </div>
+          <div className="filter-buttons">
+            <button className="filter-btn active">All</button>
+            <button className="filter-btn">Pending</button>
+            <button className="filter-btn">In Progress</button>
+            <button className="filter-btn">Resolved</button>
+          </div>
         </div>
-
-        <div className="tracking-list">
-          {complaints.map((complaint, index) => (
-            <div
-              key={complaint.id}
-              className="tracking-card"
-              style={{ animationDelay: `${index * 100}ms` }}
-            >
-              <div className="tracking-header-row">
-                <div className="complaint-id">
-                  <strong>Ref: {complaint.id}</strong>
-                </div>
-                <div className={`badge ${getStatusColor(complaint.status)}`}>
-                  <span className="status-icon">
-                    {getStatusIcon(complaint.status)}
-                  </span>
-                  {complaint.status}
-                </div>
-              </div>
-
-              <div className="tracking-content">
-                <h3 className="complaint-title">{complaint.title}</h3>
-                <p className="complaint-description">
-                  <strong>Category:</strong> {complaint.category}
-                </p>
-                <p className="complaint-description">
-                  <strong>Location:</strong> {complaint.location}
-                </p>
-                <p className="complaint-date">
-                  Submitted on:{" "}
-                  {new Date(complaint.submittedDate).toLocaleDateString()}
-                </p>
-              </div>
-
-              <div className="tracking-actions">
-                <button className="btn-ghost btn-small">View Details</button>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="tracking-footer">
-          <button className="btn-primary btn-large">View All Complaints</button>
-        </div>
+        {loading ? (
+           <div style={{ textAlign: "center", padding: "2rem" }}>Loading...</div>
+        ) : (
+           <ComplaintCardContainer complaints={complaints} />
+        )}
       </div>
     </section>
   );
-}
+};
 
 export default ComplaintTracking;

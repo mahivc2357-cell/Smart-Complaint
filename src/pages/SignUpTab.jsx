@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import styles from "./SignUpTab.module.css";
 
 const SignUp = () => {
@@ -13,13 +14,9 @@ const SignUp = () => {
     address: "",
     city: "",
     ward: "",
-    idProof: "",
     // Authority
     department: "",
-    designation: "",
-    employeeId: "",
     // Admin
-    adminLevel: "",
     adminCode: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -34,17 +31,26 @@ const SignUp = () => {
     setForm({ ...form, role: e.target.value });
   };
 
+  const navigate = useNavigate();
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
     setError("");
 
     try {
-      // Replace with actual API call, e.g., fetch('/api/signup', { method: 'POST', body: JSON.stringify(form) })
-      console.log("Signup Data:", form);
-      // Simulate success
+      const response = await fetch('http://localhost:5000/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form)
+      });
+      const data = await response.json();
+      
+      if (!response.ok) {
+        throw new Error(data.message || 'Signup failed');
+      }
+
       alert("Account created successfully!");
-      // Clear all form fields after successful submission
       setForm({
         name: "",
         email: "",
@@ -54,16 +60,12 @@ const SignUp = () => {
         address: "",
         city: "",
         ward: "",
-        idProof: "",
         department: "",
-        designation: "",
-        employeeId: "",
-        adminLevel: "",
         adminCode: "",
       });
-      setRole("citizen");
+      navigate('/login');
     } catch (err) {
-      setError("Signup failed. Please try again.");
+      setError(err.message || "Signup failed. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -141,12 +143,6 @@ const SignUp = () => {
                 value={form.ward}
                 onChange={handleChange}
               />
-              <Input
-                label="ID Proof Number"
-                name="idProof"
-                value={form.idProof}
-                onChange={handleChange}
-              />
             </>
           )}
 
@@ -159,45 +155,12 @@ const SignUp = () => {
                 value={form.department}
                 onChange={handleChange}
               />
-              <Input
-                label="Designation"
-                name="designation"
-                value={form.designation}
-                onChange={handleChange}
-              />
-              <Input
-                label="Employee ID"
-                name="employeeId"
-                value={form.employeeId}
-                onChange={handleChange}
-              />
             </>
           )}
 
           {/* Admin Fields */}
           {role === "admin" && (
             <>
-              <Input
-                label="Employee ID"
-                name="employeeId"
-                value={form.employeeId}
-                onChange={handleChange}
-              />
-
-              <div className="mb-4">
-                <label className="block mb-1 font-medium">Admin Level</label>
-                <select
-                  name="adminLevel"
-                  value={form.adminLevel}
-                  onChange={handleChange}
-                  className="w-full border px-3 py-2 rounded"
-                >
-                  <option value="">Select Level</option>
-                  <option value="super">Super Admin</option>
-                  <option value="sub">Sub Admin</option>
-                </select>
-              </div>
-
               <Input
                 label="Admin Secret Code"
                 name="adminCode"

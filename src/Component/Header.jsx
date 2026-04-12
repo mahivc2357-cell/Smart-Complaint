@@ -30,13 +30,15 @@ function Header() {
             <NavLink to="/report" className="nav-link" onClick={closeSidebar}>
               Raise Complaint
             </NavLink>
-            <NavLink
-              to="/CitizenDashboard"
-              className="nav-link"
-              onClick={closeSidebar}
-            >
-              Track Complaint
-            </NavLink>
+            {localStorage.getItem("token") && (
+              <NavLink
+                to="/CitizenDashboard"
+                className="nav-link"
+                onClick={closeSidebar}
+              >
+                Track Complaint
+              </NavLink>
+            )}
             <NavLink to="/support" className="nav-link" onClick={closeSidebar}>
               About
             </NavLink>
@@ -80,13 +82,15 @@ function Header() {
             <NavLink to="/report" className="nav-link" onClick={closeSidebar}>
               Raise Complaint
             </NavLink>
-            <NavLink
-              to="/CitizenDashboard"
-              className="nav-link"
-              onClick={closeSidebar}
-            >
-              Track Complaint
-            </NavLink>
+            {localStorage.getItem("token") && (
+              <NavLink
+                to="/CitizenDashboard"
+                className="nav-link"
+                onClick={closeSidebar}
+              >
+                Track Complaint
+              </NavLink>
+            )}
             <NavLink to="/support" className="nav-link" onClick={closeSidebar}>
               About
             </NavLink>

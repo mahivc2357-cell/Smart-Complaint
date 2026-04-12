@@ -107,25 +107,56 @@ export default function ReportIssue() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (validateCurrentStep()) {
-      console.log("Form Submitted:", formData);
-      setSubmitted(true);
-      setTimeout(() => {
-        setSubmitted(false);
-        setCurrentStep(1);
-        setFormData({
-          complaintType: "",
-          complaintTitle: "",
-          complaintDescription: "",
-          complainerName: "",
-          wardNo: "",
-          email: "",
-          phone: "",
-          proofFile: null,
+      try {
+        const token = localStorage.getItem("token");
+        if (!token) throw new Error("Authentication token not found. Please log in.");
+
+        const data = new FormData();
+        data.append('complaintType', formData.complaintType);
+        data.append('title', formData.complaintTitle);
+        data.append('description', formData.complaintDescription);
+        data.append('complainerName', formData.complainerName);
+        data.append('wardNo', formData.wardNo);
+        data.append('email', formData.email);
+        data.append('phone', formData.phone);
+        if (formData.proofFile) {
+          data.append('proofFile', formData.proofFile);
+        }
+
+        const response = await fetch('http://localhost:5000/api/complaints', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${token}`
+          },
+          body: data
         });
-      }, 3000);
+
+        const resData = await response.json();
+        if (!response.ok) throw new Error(resData.message || 'Submission failed');
+
+        console.log("Form Submitted Successfully:", resData);
+        setSubmitted(true);
+        setTimeout(() => {
+          setSubmitted(false);
+          setCurrentStep(1);
+          setFormData({
+            complaintType: "",
+            complaintTitle: "",
+            complaintDescription: "",
+            complainerName: "",
+            wardNo: "",
+            email: "",
+            phone: "",
+            proofFile: null,
+          });
+        }, 3000);
+      } catch (err) {
+        console.error(err);
+        alert(err.message || "An error occurred while submitting.");
+      }
     }
   };
 

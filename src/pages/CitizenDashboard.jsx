@@ -1,15 +1,62 @@
+import { useState, useEffect } from "react";
 import styles from "./CitizenDashboard.module.css";
 import { IoIosNotifications } from "react-icons/io";
 import QuickActions from "../Component/QuickActions";
 import ComplaintStatCardContainer from "../Component/ComplaintStatCardContainer";
 import ComplaintCardContainer from "../Component/ComplaintCardContainer";
 import ComplaintAnalysis from "../Component/ComplaintAnalysis";
+import { AiOutlineCheck, AiOutlineHourglass, AiOutlineExclamationCircle } from "react-icons/ai";
+
 function CitizenDashboard() {
+  const [userName, setUserName] = useState("Citizen");
+  const [complaints, setComplaints] = useState([]);
+  const [cardStats, setCardStats] = useState(null);
+
+  useEffect(() => {
+    const name = localStorage.getItem("name");
+    if (name) {
+      // Get the first name, capitalized
+      setUserName(name.split(" ")[0].charAt(0).toUpperCase() + name.split(" ")[0].slice(1));
+    }
+
+    const fetchData = async () => {
+      try {
+        const token = localStorage.getItem("token");
+        if (!token) return;
+
+        const headers = { Authorization: `Bearer ${token}` };
+
+        // Fetch user's complaints
+        const compRes = await fetch("http://localhost:5000/api/complaints", { headers });
+        if (compRes.ok) {
+          const compData = await compRes.json();
+          setComplaints(compData);
+          
+          // Calculate dynamic stats for the cards
+          const resolved = compData.filter(c => c.status === "Resolved").length;
+          const pending = compData.filter(c => c.status === "Pending").length;
+          const escalated = compData.filter(c => c.priority === "High" && c.status !== "Resolved").length;
+          
+          setCardStats([
+            { title: "Resolved", value: resolved, trend: "Up to date", trendValue: 0, Icon: AiOutlineCheck },
+            { title: "Pending", value: pending, trend: "Awaiting Action", trendValue: 0, Icon: AiOutlineHourglass },
+            { title: "Escalated", value: escalated, trend: "High Priority", trendValue: 0, Icon: AiOutlineExclamationCircle },
+            { title: "Total", value: compData.length, trend: "All Time", trendValue: 0, Icon: AiOutlineCheck }
+          ]);
+        }
+      } catch (err) {
+        console.error("Error fetching citizen dashboard data:", err);
+      }
+    };
+
+    fetchData();
+  }, []);
+
   return (
     <>
       <div className={styles.welcome}>
         <div>
-          <h1>Welcome Back, Mahendrasing</h1>
+          <h1>Welcome Back, {userName}</h1>
           <p>Track your civic complaints and their resolution progress</p>
         </div>
         <div>
@@ -19,31 +66,25 @@ function CitizenDashboard() {
       <QuickActions></QuickActions>
 
       <div style={{ margin: "14px 6%" }}>
-        <ComplaintAnalysis
-          data={[
-            { department: "Electrical" },
-            { department: "Roads" },
-            { department: "Sanitation" },
-            { department: "Roads" },
-            { department: "Electrical" },
-            { department: "Roads" },
-            { department: "Sanitation" },
-            { department: "Electrical" },
-            { department: "Roads" },
-            { department: "Sanitation" },
-            { department: "Roads" },
-          ]}
-          size={180}
-          stroke={30}
-          large={true}
-        />
+        {complaints.length > 0 ? (
+          <ComplaintAnalysis
+            data={complaints}
+            size={180}
+            stroke={30}
+            large={true}
+          />
+        ) : (
+          <div style={{ textAlign: "center", padding: "2rem", color: "#666" }}>
+            No complaints submitted yet to analyze.
+          </div>
+        )}
       </div>
 
-      <ComplaintStatCardContainer></ComplaintStatCardContainer>
+      <ComplaintStatCardContainer stats={cardStats}></ComplaintStatCardContainer>
 
       <br />
       <br />
-      <ComplaintCardContainer></ComplaintCardContainer>
+      <ComplaintCardContainer complaints={complaints}></ComplaintCardContainer>
     </>
   );
 }

@@ -47,7 +47,7 @@ export default function ComplaintAnalysis({
   large = false,
 }) {
   const counts = data.reduce((acc, item) => {
-    const key = (item.department || item.type || "Other").trim();
+    const key = (item.complaintType || item.department || item.type || "Other").trim();
     acc[key] = (acc[key] || 0) + 1;
     return acc;
   }, {});

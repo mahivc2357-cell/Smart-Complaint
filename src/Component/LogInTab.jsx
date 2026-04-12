@@ -7,7 +7,7 @@ const LogInTab = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!email.trim() || !password.trim()) {
@@ -15,16 +15,33 @@ const LogInTab = () => {
       return;
     }
 
-    const role = email.toLowerCase().includes("@admin")
-      ? "admin"
-      : email.toLowerCase().includes("@authority")
-        ? "authority"
-        : "citizen";
+    try {
+      const response = await fetch('http://localhost:5000/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await response.json();
 
-    localStorage.setItem("role", role);
-    console.log("Login success", { email, role });
-    alert(`✅ Logged in as ${role}`);
-    navigate("/dashboard");
+      if (!response.ok) {
+        throw new Error(data.message || 'Login failed');
+      }
+
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("role", data.role);
+      if (data.name) localStorage.setItem("name", data.name);
+      
+      console.log("Login success", data);
+      alert(`✅ Logged in as ${data.role}`);
+      
+      // Navigate based on role or to dashboard
+      if (data.role === 'admin') navigate('/admin-dashboard');
+      else if (data.role === 'authority') navigate('/authority-dashboard');
+      else navigate('/CitizenDashboard');
+      
+    } catch (err) {
+      alert(err.message || "Login failed. Please try again.");
+    }
   };
 
   return (
