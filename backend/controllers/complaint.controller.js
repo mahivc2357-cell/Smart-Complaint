@@ -5,7 +5,7 @@ const Notification = require('../models/Notification');
 exports.createComplaint = async (req, res) => {
   try {
     const {
-      complaintType, title, description, complainerName, wardNo, email, phone
+      complaintType, title, description, complainerName, wardNo, location, email, phone
     } = req.body;
 
     let proofFile = '';
@@ -19,6 +19,7 @@ exports.createComplaint = async (req, res) => {
       description,
       complainerName,
       wardNo,
+      location,
       email,
       phone,
       userId: req.user.id,
@@ -51,7 +52,9 @@ exports.getComplaints = async (req, res) => {
       // You can expand this logic based on how authority assignment fully works
     }
 
-    const complaints = await Complaint.find(filter).sort({ createdAt: -1 });
+    const complaints = await Complaint.find(filter)
+      .populate('assignedAuthority', 'name department')
+      .sort({ createdAt: -1 });
     res.json(complaints);
   } catch (err) {
     console.error(err);
@@ -134,6 +137,25 @@ exports.updateComplaintDetails = async (req, res) => {
     }
 
     res.json({ message: 'Complaint details updated', complaint });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+};
+
+exports.deleteComplaint = async (req, res) => {
+  try {
+    if (req.user.role !== 'admin') {
+      return res.status(403).json({ message: 'Access denied. Admins only.' });
+    }
+    const complaintId = req.params.id;
+    const complaint = await Complaint.findByIdAndDelete(complaintId);
+    
+    if (!complaint) return res.status(404).json({ message: 'Complaint not found' });
+    
+    await ComplaintUpdate.deleteMany({ complaintId });
+    
+    res.json({ message: 'Complaint deleted successfully' });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Server error' });

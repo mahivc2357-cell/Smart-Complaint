@@ -19,6 +19,7 @@ export default function ReportIssue() {
     // Step 4: Personal Info
     complainerName: "",
     wardNo: "",
+    location: "",
     email: "",
     phone: "",
 
@@ -79,6 +80,10 @@ export default function ReportIssue() {
         alert("Please enter your ward number");
         return false;
       }
+      if (!formData.location.trim()) {
+        alert("Please enter the specific location for the report");
+        return false;
+      }
       if (!formData.email.trim()) {
         alert("Please enter your email");
         return false;
@@ -120,6 +125,7 @@ export default function ReportIssue() {
         data.append('description', formData.complaintDescription);
         data.append('complainerName', formData.complainerName);
         data.append('wardNo', formData.wardNo);
+        data.append('location', formData.location);
         data.append('email', formData.email);
         data.append('phone', formData.phone);
         if (formData.proofFile) {
@@ -148,6 +154,7 @@ export default function ReportIssue() {
             complaintDescription: "",
             complainerName: "",
             wardNo: "",
+            location: "",
             email: "",
             phone: "",
             proofFile: null,
@@ -302,6 +309,17 @@ export default function ReportIssue() {
                     name="wardNo"
                     placeholder="Enter your ward number"
                     value={formData.wardNo}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label>Specific Location *</label>
+                  <input
+                    type="text"
+                    name="location"
+                    placeholder="Enter precise location"
+                    value={formData.location}
                     onChange={handleInputChange}
                   />
                 </div>

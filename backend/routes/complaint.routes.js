@@ -9,5 +9,6 @@ router.get('/', authMiddleware, complaintController.getComplaints);
 router.get('/:id', authMiddleware, complaintController.getComplaintById);
 router.put('/:id/status', authMiddleware, complaintController.updateComplaintStatus);
 router.put('/:id/details', authMiddleware, complaintController.updateComplaintDetails);
+router.delete('/:id', authMiddleware, complaintController.deleteComplaint);
 
 module.exports = router;

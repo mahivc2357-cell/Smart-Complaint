@@ -6,6 +6,7 @@ import ComplaintStatCardContainer from "../Component/ComplaintStatCardContainer"
 import ComplaintCardContainer from "../Component/ComplaintCardContainer";
 import ComplaintAnalysis from "../Component/ComplaintAnalysis";
 import { AiOutlineCheck, AiOutlineHourglass, AiOutlineExclamationCircle } from "react-icons/ai";
+import { IoIosLogOut } from "react-icons/io";
 
 function CitizenDashboard() {
   const [userName, setUserName] = useState("Citizen");
@@ -35,12 +36,12 @@ function CitizenDashboard() {
           // Calculate dynamic stats for the cards
           const resolved = compData.filter(c => c.status === "Resolved").length;
           const pending = compData.filter(c => c.status === "Pending").length;
-          const escalated = compData.filter(c => c.priority === "High" && c.status !== "Resolved").length;
+          const inProgress = compData.filter(c => c.status === "In Progress").length;
           
           setCardStats([
             { title: "Resolved", value: resolved, trend: "Up to date", trendValue: 0, Icon: AiOutlineCheck },
             { title: "Pending", value: pending, trend: "Awaiting Action", trendValue: 0, Icon: AiOutlineHourglass },
-            { title: "Escalated", value: escalated, trend: "High Priority", trendValue: 0, Icon: AiOutlineExclamationCircle },
+            { title: "In Progress Complaint", value: inProgress, trend: "Being worked on", trendValue: 0, Icon: AiOutlineExclamationCircle },
             { title: "Total", value: compData.length, trend: "All Time", trendValue: 0, Icon: AiOutlineCheck }
           ]);
         }
@@ -59,8 +60,16 @@ function CitizenDashboard() {
           <h1>Welcome Back, {userName}</h1>
           <p>Track your civic complaints and their resolution progress</p>
         </div>
-        <div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
           <IoIosNotifications className={styles.icon} />
+          <button 
+            onClick={() => { localStorage.clear(); window.location.href='/login'; }}
+            style={{ padding: '8px 16px', background: '#e11d48', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 'bold' }}
+            title="Logout"
+          >
+            <IoIosLogOut size={20} />
+            Logout
+          </button>
         </div>
       </div>
       <QuickActions></QuickActions>

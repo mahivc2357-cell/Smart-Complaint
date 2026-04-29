@@ -8,63 +8,7 @@ export default function ComplaintCardContainer({
   layout = "list",
 }) {
   const sample = [
-    {
-      title: "Street Light",
-      caseId: "CVC-2025-001238",
-      status: "Resolved",
-      priority: "Medium",
-      description:
-        "Street light not working for past 3 days, causing safety concerns for pedestrians and vehicles during night hours.",
-      location: "Park Street, Sector 12, Gurgaon",
-      submitted: "12 Jan 2025, 10:15 pm",
-      updated: "15 Jan 2025, 02:45 pm",
-      imagesCount: 1,
-      department: "Electrical",
-      assignee: "Priya Sharma",
-      slaCompleted: 40,
-      slaTotal: 48,
-      votes: 8,
-      comments: 1,
-      rating: 4,
-    },
-    {
-      title: "Pothole",
-      caseId: "CVC-2025-001245",
-      status: "Pending",
-      priority: "High",
-      description:
-        "Large pothole near city bus stop creating hazard for two-wheelers and causing frequent delays.",
-      location: "Xavier Road, Block B",
-      submitted: "22 Jan 2025, 09:25 am",
-      updated: "25 Jan 2025, 11:05 am",
-      imagesCount: 3,
-      department: "Roads",
-      assignee: "Amit Kumar",
-      slaCompleted: 12,
-      slaTotal: 72,
-      votes: 16,
-      comments: 3,
-      rating: 3,
-    },
-    {
-      title: "Overflowing Drain",
-      caseId: "CVC-2025-001262",
-      status: "Escalated",
-      priority: "High",
-      description:
-        "Drain blocked near market area; water overflowing into the street and affecting small shops.",
-      location: "Market Road, Zone 3",
-      submitted: "01 Feb 2025, 07:40 am",
-      updated: "02 Feb 2025, 08:15 am",
-      imagesCount: 2,
-      department: "Sanitation",
-      assignee: "Rohit Verma",
-      slaCompleted: 8,
-      slaTotal: 24,
-      votes: 3,
-      comments: 4,
-      rating: 2,
-    },
+
   ];
 
   const list =
@@ -93,15 +37,37 @@ export default function ComplaintCardContainer({
         role={layout === "horizontal" ? "list" : undefined}
         aria-label="complaint list"
       >
-        {list.map((c, i) => (
-          <div
-            className="card-wrap"
-            role={layout === "horizontal" ? "listitem" : undefined}
-            key={c.caseId || i}
-          >
-            <ComplaintCard {...c} onView={() => handleView(c)} />
-          </div>
-        ))}
+        {list.map((c, i) => {
+          const isSample = !c._id;
+          const mappedProps = isSample ? c : {
+            title: c.title || c.complaintType,
+            caseId: c._id ? `CVC-${c._id.slice(-6).toUpperCase()}` : c.caseId,
+            status: c.status || "Pending",
+            priority: c.priority || "Low",
+            description: c.description,
+            location: c.location || c.wardNo || "Not provided",
+            submitted: c.createdAt ? new Date(c.createdAt).toLocaleString() : c.submitted,
+            updated: c.updatedAt ? new Date(c.updatedAt).toLocaleString() : c.updated,
+            imagesCount: c.proofFile ? 1 : 0,
+            department: c.assignedAuthority?.department || "Pending Assignment",
+            assignee: c.assignedAuthority?.name || "Unassigned",
+            slaCompleted: 0,
+            slaTotal: 48,
+            votes: 0,
+            comments: 0,
+            rating: 0
+          };
+
+          return (
+            <div
+              className="card-wrap"
+              role={layout === "horizontal" ? "listitem" : undefined}
+              key={c._id || c.caseId || i}
+            >
+              <ComplaintCard {...mappedProps} onView={() => handleView(c)} />
+            </div>
+          );
+        })}
       </div>
     </section>
   );

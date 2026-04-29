@@ -3,11 +3,14 @@ import "./ComplaintSubmissionForm.css";
 
 function ComplaintSubmissionForm() {
   const [formData, setFormData] = useState({
+    title: "",
     name: "",
+    email: "",
     contact: "",
     category: "",
     description: "",
     location: "",
+    wardNo: "",
     image: null,
   });
 
@@ -43,35 +46,70 @@ function ComplaintSubmissionForm() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     // Validate form
     if (
+      !formData.title ||
       !formData.name ||
+      !formData.email ||
       !formData.contact ||
       !formData.category ||
       !formData.description ||
-      !formData.location
+      !formData.location ||
+      !formData.wardNo
     ) {
       alert("Please fill all required fields");
       return;
     }
 
-    console.log("Form submitted:", formData);
-    setSubmitted(true);
+    try {
+      const token = localStorage.getItem("token");
+      const submitData = new FormData();
+      submitData.append("title", formData.title);
+      submitData.append("complainerName", formData.name);
+      submitData.append("email", formData.email);
+      submitData.append("phone", formData.contact);
+      submitData.append("complaintType", formData.category);
+      submitData.append("description", formData.description);
+      submitData.append("location", formData.location);
+      submitData.append("wardNo", formData.wardNo);
+      if (formData.image) {
+        submitData.append("proofFile", formData.image);
+      }
 
-    // Reset form after 2 seconds
-    setTimeout(() => {
-      setFormData({
-        name: "",
-        contact: "",
-        category: "",
-        description: "",
-        location: "",
-        image: null,
+      const res = await fetch("http://localhost:5000/api/complaints", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`
+        },
+        body: submitData,
       });
-      setSubmitted(false);
-    }, 2000);
+
+      if (res.ok) {
+        setSubmitted(true);
+        // Reset form after 2 seconds
+        setTimeout(() => {
+          setFormData({
+            title: "",
+            name: "",
+            email: "",
+            contact: "",
+            category: "",
+            description: "",
+            location: "",
+            wardNo: "",
+            image: null,
+          });
+          setSubmitted(false);
+        }, 2000);
+      } else {
+        alert("Failed to submit complaint. Please try again.");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Error connecting to server.");
+    }
   };
 
   return (
@@ -96,6 +134,19 @@ function ComplaintSubmissionForm() {
         )}
 
         <form className="complaint-form" onSubmit={handleSubmit}>
+          <div className="form-group full-width" style={{marginBottom: '1.5rem'}}>
+            <label htmlFor="title">Complaint Title *</label>
+            <input
+              type="text"
+              id="title"
+              name="title"
+              placeholder="E.g., Broken pipe in Sector 4"
+              value={formData.title}
+              onChange={handleInputChange}
+              required
+            />
+          </div>
+
           <div className="form-row">
             <div className="form-group">
               <label htmlFor="name">Full Name *</label>
@@ -125,6 +176,21 @@ function ComplaintSubmissionForm() {
           </div>
 
           <div className="form-row">
+            <div className="form-group full-width">
+              <label htmlFor="email">Email Address *</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                value={formData.email}
+                onChange={handleInputChange}
+                required
+              />
+            </div>
+          </div>
+
+          <div className="form-row">
             <div className="form-group">
               <label htmlFor="category">Category *</label>
               <select
@@ -146,7 +212,7 @@ function ComplaintSubmissionForm() {
             </div>
 
             <div className="form-group">
-              <label htmlFor="location">Location *</label>
+              <label htmlFor="location">Location Address *</label>
               <input
                 type="text"
                 id="location"
@@ -157,6 +223,19 @@ function ComplaintSubmissionForm() {
                 required
               />
             </div>
+          </div>
+
+          <div className="form-group full-width" style={{marginBottom: '1.5rem'}}>
+            <label htmlFor="wardNo">Ward Number / Zone *</label>
+            <input
+              type="text"
+              id="wardNo"
+              name="wardNo"
+              placeholder="Enter your Ward Number or Zone"
+              value={formData.wardNo}
+              onChange={handleInputChange}
+              required
+            />
           </div>
 
           <div className="form-group full-width">

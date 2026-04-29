@@ -39,7 +39,7 @@ function Header() {
                 Track Complaint
               </NavLink>
             )}
-            <NavLink to="/support" className="nav-link" onClick={closeSidebar}>
+            <NavLink to="/about" className="nav-link" onClick={closeSidebar}>
               About
             </NavLink>
           </nav>
@@ -91,7 +91,7 @@ function Header() {
                 Track Complaint
               </NavLink>
             )}
-            <NavLink to="/support" className="nav-link" onClick={closeSidebar}>
+            <NavLink to="/about" className="nav-link" onClick={closeSidebar}>
               About
             </NavLink>
           </nav>

@@ -133,6 +133,10 @@
   display: none;
 }
 
+.hamburger {
+  display: none;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .app-header .container {

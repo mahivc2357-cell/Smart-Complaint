@@ -36,7 +36,7 @@ function Footerr() {
                 <FaTwitter />
               </a>
               <a
-                href="https://facebook.com"
+                href="https://www.facebook.com/profile.php?id=61588895905629"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
@@ -44,7 +44,7 @@ function Footerr() {
                 <FaFacebookF />
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/mahendrasing-chaudhari-98a166328?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
@@ -78,15 +78,15 @@ function Footerr() {
           <ul>
             <li>
               <FiMail />{" "}
-              <a href="mailto:support@smartcomplaint.gov">
-                support@smartcomplaint.gov
+              <a href="mailto:mahivc2357@gmail.com">
+                smartcomplaint@gov.in
               </a>
             </li>
             <li>
-              <FiPhone /> <a href="tel:+911234567890">+91 12345 67890</a>
+              <FiPhone /> <a href="tel:+911234567890">+91 9876543210</a>
             </li>
             <li>
-              <FiMapPin /> Smart City Municipal Office, Civic Center
+              <FiMapPin /> Smart City Municipal Office, Civic Center, Pune
             </li>
           </ul>
         </div>
@@ -96,7 +96,7 @@ function Footerr() {
           <ul>
             <li>
               <a
-                href="https://example.gov/city"
+                href="https://pune.gov.in/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -105,7 +105,7 @@ function Footerr() {
             </li>
             <li>
               <a
-                href="https://example.gov/traffic"
+                href="https://transport.maharashtra.gov.in/1035/Home"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -114,16 +114,16 @@ function Footerr() {
             </li>
             <li>
               <a
-                href="https://example.gov/sanitation"
+                href="https://water.maharashtra.gov.in/en/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Sanitation Department <FiExternalLink />
+                Water Department <FiExternalLink />
               </a>
             </li>
             <li>
               <a
-                href="https://example.gov/electricity"
+                href="https://www.mahadiscom.in/en/home/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -137,7 +137,7 @@ function Footerr() {
       <div className="footer-bottom">
         <div className="bottom-left">
           <small>
-            © {new Date().getFullYear()} UrbanSeva — Built for citizens
+            © {new Date().getFullYear()} SmartComplaint — Built for citizens
           </small>
         </div>
       </div>

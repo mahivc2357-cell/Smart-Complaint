@@ -7,7 +7,7 @@ const Dashboard = () => {
   const role = localStorage.getItem("role");
   return (
     <div>
-      <h1>{role.charAt(0).toUpperCase() + role.slice(1)} Dashboard</h1>
+      {/* <h1>{role.charAt(0).toUpperCase() + role.slice(1)} Dashboard</h1> */}
 
       {role === "citizen" && <CitizenDashboard />}
       {role === "authority" && <AuthorityDashboard />}

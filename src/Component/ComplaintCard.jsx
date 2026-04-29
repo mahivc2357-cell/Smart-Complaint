@@ -24,9 +24,14 @@ export default function ComplaintCard({
   rating = 4,
   onView = () => {},
 }) {
-  const slaPct = Math.round((slaCompleted / slaTotal) * 100);
-
   const statusLower = status.toLowerCase();
+  
+  let progressPct = 25; // Default (Pending)
+  if (statusLower.includes("assigned")) progressPct = 50;
+  else if (statusLower.includes("progress")) progressPct = 75;
+  else if (statusLower.includes("resolved")) progressPct = 100;
+  else if (statusLower.includes("escalated")) progressPct = 100;
+
   let statusClass = "resolved";
   if (statusLower.includes("pending")) statusClass = "pending";
   if (statusLower.includes("escalated") || statusLower.includes("rejected"))
@@ -94,27 +99,22 @@ export default function ComplaintCard({
 
       <div className="sla">
         <div className="sla-header">
-          <span>SLA Progress</span>
-          <span className={`completed ${slaPct >= 100 ? "done" : ""}`}>
-            {slaPct}%
+          <span>Status Progress</span>
+          <span className={`completed ${progressPct >= 100 && !statusClass.includes("escalated") ? "done" : ""}`}>
+            {progressPct}%
           </span>
         </div>
 
         <div className="progress-bar">
           <div
-            className="progress-fill"
-            style={{ width: `${Math.min(slaPct, 100)}%` }}
+            className={`progress-fill ${statusClass}`}
+            style={{ width: `${progressPct}%` }}
           ></div>
         </div>
-        <small>
-          {slaCompleted}h / {slaTotal}h SLA
-        </small>
+        <small>Current Status: {status}</small>
       </div>
 
       <div className="card-footer modern">
-        <div className="meta">
-          👍 {votes} votes &nbsp;&nbsp; 💬 {comments} comments
-        </div>
         <div className="rating">
           {Array.from({ length: 5 })
             .map((_, i) => (i < rating ? "★" : "☆"))

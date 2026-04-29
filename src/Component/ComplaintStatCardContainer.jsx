@@ -23,10 +23,10 @@ function ComplaintStatContainer({ stats }) {
       Icon: AiOutlineHourglass,
     },
     {
-      title: "Escalated",
+      title: "In Progress Complaint",
       value: 2,
-      trend: "-1 this week",
-      trendValue: -1,
+      trend: "Being worked on",
+      trendValue: 0,
       Icon: AiOutlineExclamationCircle,
     },
     {

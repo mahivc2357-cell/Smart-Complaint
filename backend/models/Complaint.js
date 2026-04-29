@@ -8,6 +8,7 @@ const complaintSchema = new mongoose.Schema({
   // Citizen info
   complainerName: { type: String, required: true },
   wardNo: { type: String, required: true },
+  location: { type: String, required: true },
   email: { type: String, required: true },
   phone: { type: String, required: true },
   userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },

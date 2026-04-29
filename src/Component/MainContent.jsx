@@ -1,4 +1,5 @@
-import img1 from "../assets/img2.png";
+import img2 from "../assets/img2.jpeg";
+
 
 function MainContent() {
   const handleLoginClick = (e) => {
@@ -13,9 +14,9 @@ function MainContent() {
 
   return (
     <div className="container my-5">
-      <div className="row p-4 pb-0 pe-lg-0 pt-lg-5 align-items-center rounded-3 border shadow-lg">
-        <div className="col-lg-7 p-3 p-lg-5 pt-lg-3">
-          <h1 className="display-4 fw-bold lh-1 text-body-emphasis">
+      <div className="row g-0 rounded-3 border shadow-lg overflow-hidden">
+        <div className="col-lg-7 p-4 p-lg-5 d-flex flex-column justify-content-center">
+          <h1 className="display-4 fw-bold lh-1 text-body-emphasis mb-3">
             Smart Complaint And Civic Issue Management
           </h1>
           <p className="lead" style={{ textAlign: "justify" }}>
@@ -29,13 +30,11 @@ function MainContent() {
             manual effort, and ensures faster resolution of civic problems.
           </p>
           <div className="d-grid gap-2 d-md-flex justify-content-md-start mt-4">
-            <button className="btn btn-primary btn-lg px-4 me-md-2" type="button">
-              Register a Complaint
-            </button>
-            <button className="btn btn-outline-secondary btn-lg px-4" type="button">
+            <button className="btn btn-primary btn-lg px-4" type="button">
               <a
                 href="#login-tab-section"
                 className="nav-link"
+                style={{ color: "white", textDecoration: "none" }}
                 onClick={handleLoginClick}
               >
                 Login
@@ -43,8 +42,8 @@ function MainContent() {
             </button>
           </div>
         </div>
-        <div className="col-lg-4 offset-lg-1 p-0 overflow-hidden shadow-lg">
-          <img className="rounded-lg-3" src={img1} alt="" width="100%" />
+        <div className="col-lg-5 p-0 d-flex overflow-hidden">
+          <img src={img2} alt="" style={{ width: "100%", objectFit: "contain" }} />
         </div>
       </div>
     </div>

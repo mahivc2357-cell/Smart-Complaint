@@ -11,7 +11,7 @@ export default function QuickActions() {
       desc: "Submit an issue you faced",
       path: "/report",
     },
-    { title: "View Live Map", desc: "See complaints on map", path: "/map" },
+    // { title: "View Live Map", desc: "See complaints on map", path: "/map" },
     {
       title: "Contact Support",
       desc: "Get help with your complaint",
